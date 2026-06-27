@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Encryptor & Decryptor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>File Encryptor & Decryptor</h1>
+            <p>Securely encrypt and decrypt your files with a password</p>
+        </header>
+
+        <main class="main-content">
+            <div class="card">
+                <div class="header-section">
+                    <h2>🔐 Secure File Sharing</h2>
+                    <p>Encrypt your files and share them securely with temporary links</p>
+                </div>
+
+                <form id="crypto-form" class="crypto-form">
+                    <div class="form-group">
+                        <label for="file-input">Select File:</label>
+                        <input type="file" id="file-input" accept="*" required>
+                        <span class="file-info" id="file-info">No file selected</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Encryption Password:</label>
+                        <input type="password" id="password" placeholder="Enter strong password for file encryption" required>
+                        <small style="color: #6c757d; display: block; margin-top: 5px;">
+                            This password will be needed by recipients to decrypt the file
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expiry-hours">Link Expiry:</label>
+                        <select id="expiry-hours">
+                            <option value="1">1 hour</option>
+                            <option value="6">6 hours</option>
+                            <option value="24" selected>24 hours</option>
+                            <option value="72">3 days</option>
+                            <option value="168">1 week</option>
+                        </select>
+                        <small style="color: #6c757d; display: block; margin-top: 5px;">
+                            How long the sharing link will remain active
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                    <button type="submit" id="process-btn" class="process-btn">
+                        <span class="btn-text">🔐 Encrypt & Share File</span>
+                        <span class="loading-spinner" id="loading-spinner" style="display: none;"></span>
+                    </button>
+                    </div>
+                </form>
+
+                <div class="result-section" id="result-section" style="display: none;">
+                    <div class="result-message" id="result-message"></div>
+                    <button id="download-btn" class="download-btn" style="display: none;">Download Processed File</button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 File Encryptor. Keep your files secure.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
